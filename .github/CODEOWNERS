@@ -1,0 +1,6 @@
+/app.py @compte-de-B
+/tests/ @compte-de-B
+/Dockerfile @compte-de-C
+/docker-compose.yml @compte-de-C
+/.github/workflows/ @compte-de-D
+/infra/ @compte-de-A
