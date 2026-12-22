@@ -1,6 +1,6 @@
-/app.py @compte-de-B
-/tests/ @compte-de-B
-/Dockerfile @compte-de-C
-/docker-compose.yml @compte-de-C
-/.github/workflows/ @compte-de-D
-/infra/ @compte-de-A
+/app.py @ABIR1333
+/tests/ @ABIR1333
+/Dockerfile @fatimazahra925
+/docker-compose.yml @fatimazahra925
+/.github/workflows/ @Marwa057
+/infra/ @ikmed-lab
