@@ -1,4 +1,10 @@
+
+# Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
 *.tfvars
+
+# Python
+__pycache__/
+.venv/
