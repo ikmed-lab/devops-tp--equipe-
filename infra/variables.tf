@@ -1,11 +1,11 @@
 variable "image" {
- type = string
+  type = string
 }
 variable "environment" {
- type = string
- default = "staging"
+  type    = string
+  default = "staging"
 }
 variable "external_port" {
- type = number
- default = 8080
+  type    = number
+  default = 8080
 }
