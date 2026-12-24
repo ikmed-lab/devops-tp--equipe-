@@ -1,6 +1,11 @@
+
 FROM python:3.11-slim AS builder
 
 WORKDIR /build
+
+# Update build tools to secure versions
+RUN python -m pip install --no-cache-dir --upgrade setuptools wheel
+
 COPY requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
@@ -8,7 +13,9 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-RUN useradd -m -u 10001 appuser
+# Update tools in the final image too
+RUN python -m pip install --no-cache-dir --upgrade setuptools wheel \
+    && useradd -m -u 10001 appuser
 
 COPY --from=builder /install /usr/local
 COPY app.py .
