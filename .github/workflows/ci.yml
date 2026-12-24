@@ -5,6 +5,8 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [develop, main]
+
+jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
