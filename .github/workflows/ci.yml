@@ -108,3 +108,27 @@ jobs:
           scan-ref: infra
           severity: HIGH,CRITICAL
           exit-code: '1'
+  
+  deploy:
+    needs: [docker, terraform]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    env:
+      TF_VAR_image: ghcr.io/ikmed-lab/tp-devops-app:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+      - name: Staging
+        run: |
+          terraform workspace new staging
+          terraform apply -auto-approve -var="environment=staging" -var="external_port=8080"
+          curl --fail --retry 10 --retry-delay 3 --retry-all-errors http://localhost:8080/health
+      - name: Production
+        run: |
+          terraform workspace new production
+          terraform apply -auto-approve -var="environment=production" -var="external_port=8081"
+          curl --fail --retry 10 --retry-delay 3 --retry-all-errors http://localhost:8081/health
