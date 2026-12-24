@@ -1,14 +1,16 @@
-name: CI Pipeline
+
+name: CI-CD
 
 on:
-  push:
-    branches: [main, develop]
   pull_request:
     branches: [develop, main]
+  push:
+    branches: [main]
 
 jobs:
   quality:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -18,13 +20,18 @@ jobs:
           cache: pip
 
       - run: pip install -r requirements.txt -r requirements-dev.txt
+
       - run: ruff check .
+
       - run: pytest --cov=app --cov-fail-under=70
+
       - run: bandit -r app.py
+
       - run: pip-audit -r requirements.txt
 
   security:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,13 +44,15 @@ jobs:
           scan-type: fs
           severity: HIGH,CRITICAL
           exit-code: '1'
-jobs:
   docker:
     name: Docker Build and Push
+    needs: [quality, security]
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
       packages: write
+
     env:
       IMAGE: ghcr.io/ikmed-lab/tp-devops-app:${{ github.sha }}
 
