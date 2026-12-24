@@ -1,3 +1,32 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  docker:
+    name: Docker Build and Push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/ikmed-lab/tp-devops-app:${{ github.sha }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: docker build -t $IMAGE .
+
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
 
       - uses: docker/login-action@v3
         if: github.event_name == 'push'
